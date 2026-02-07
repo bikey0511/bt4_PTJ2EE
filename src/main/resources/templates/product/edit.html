@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{_layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit product</title>
+</head>
+<body>
+    <div layout:fragment="content" class="container body-content">
+        <form th:action="@{/products/edit}" th:method="post" th:object="${product}" class="form" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}">
+            <div class="form-group mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" th:field="*{name}" placeholder="product Name">
+                <div class="alert alert-warning" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label">Price:</label>
+                <input type="number" class="form-control" id="price" th:field="*{price}" placeholder="price">
+                <div class="alert alert-warning" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label">Image:</label>
+                <input type="file" class="form-control" id="image" name="imageProduct" accept="image/png,image/jpeg">
+                <small class="text-muted d-block mt-1">Chọn tệp — Không có tệp nào được chọn</small>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label">Category:</label>
+                <select class="form-control form-select" id="category" th:field="*{category.id}">
+                    <option value="">Chọn danh mục</option>
+                    <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+                </select>
+            </div>
+            <input type="submit" class="btn btn-success" value="Edit">
+        </form>
+    </div>
+</body>
+</html>
